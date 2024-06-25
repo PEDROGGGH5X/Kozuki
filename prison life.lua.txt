@@ -1,0 +1,432 @@
+  local redzlib = loadstring(game:HttpGet("https://raw.githubusercontent.com/REDzHUB/RedzLibV5/main/Source.Lua"))()
+
+local Window = redzlib:MakeWindow({
+  Title = "Rocks7 : Prison life",
+  SubTitle = "by Oden7",
+  SaveFolder = "testando | redz lib v5.lua"
+})
+
+function kk()
+  while getgenv().kk == true do
+    
+end
+end
+
+function killAura()
+	spawn(function()
+		while getgenv().ka == true do
+			local Pop = game:GetService("Players"):GetPlayers()
+			for _,player in next,game:GetService'Players':GetPlayers() do
+				if player ~= game:GetService'Players'.LocalPlayer then
+					local args = { [1] = player }
+					local Distance = (player.Character:FindFirstChildOfClass("Part").Position - game.Players.LocalPlayer.Character:FindFirstChildOfClass("Part").Position).magnitude
+				
+					if Distance <= 17 then
+						for player = 1,25 do
+							game:GetService('ReplicatedStorage').meleeEvent:FireServer(unpack(args))
+						end
+					end
+				end 
+			end
+			wait()
+		end
+	end)
+end
+
+--Main tab
+         local wal = Window:MakeTab({"Main:", "cherry"})
+         local T = Window:MakeTab({"Moviment", "swords"})
+         local esp = Window:MakeTab({"Visuals", "aim"})
+         local Other = Window:MakeTab({"Other", "aim"})
+-------------------------------------------------------
+--Sections
+      local Section = wal:AddSection({"Settings aimbot"})
+      local Section = T:AddSection({"Settings Teleport"})
+      local Section = esp:AddSection({"Settings Esp"})
+      local Section = Other:AddSection({"New Settings"})
+-------------------------------------------------------
+--Button
+       
+       local Button = wal:AddButton({
+  Name = "Aimbot Guns ()",
+  Callback = function()
+    loadstring(game:HttpGet(('https://pastebin.com/raw/DQcvah99')))()
+  end
+})
+       
+       local Button = wal:AddButton({
+  Name = "Aimbot Taser",
+  Callback = function()
+    loadstring(game:HttpGet(('https://pastebin.com/raw/7nwDmRrn')))()
+  end
+})
+
+    local Section = wal:AddSection({"Settings player"})
+    
+  local Toggle = wal:AddToggle({
+  Name = "Kiil Aura",
+  Default = false,
+  Callback = function(bool)
+    getgenv().ka = bool
+        if bool then
+            killAura()
+        end
+  end
+})
+
+wal:AddButton({"Infinit Jump", function()
+loadstring(game:HttpGet("https://raw.githubusercontent.com/BsGlitch/-nfJumps/main/BsGlitch"))()
+end})
+
+     local Section = wal:AddSection({"Teleport Guns"})
+     
+ local Dropdown = wal:AddDropdown({
+  Name = "Guns: Give ",
+  Description = "Select the <font color='rgb(88, 101, 242)'>GUNS</font>",
+  Options = {"Guns", "Remington 870", "AK-47", "M9", "M4AI", "Riot Sheild"},
+  Default = "Guns",
+  Flag = "Guns",
+  Callback = function(v)
+    plr = game:GetService("Players").LocalPlayer
+		local currentCframe = game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame
+
+        function unsit()
+            plr.Character:FindFirstChildOfClass("Humanoid").Sit = false
+        end   
+        
+        function MoveTo(Pos,t)
+            unsit()
+            pcall(function()
+                if typeof(Pos):lower() == "position" then
+                    Pos = CFrame.new(Pos)
+                end
+                for i =1,3 do
+                    plr.Character:FindFirstChild("HumanoidRootPart").CFrame = Pos
+                end
+            end)
+        end
+
+        function GetGun(Item,Ignore)
+            local saved = game:GetService("Players").LocalPlayer.Character:GetPrimaryPartCFrame()
+			print(saved)
+            if workspace.Prison_ITEMS.giver:FindFirstChild(Item) and workspace.Prison_ITEMS.giver:FindFirstChild(Item):FindFirstChild("ITEMPICKUP") then
+                Item =workspace.Prison_ITEMS.giver:FindFirstChild(Item)
+                local ohInstance1 = Item:FindFirstChildOfClass("Part")
+                MoveTo(CFrame.new(ohInstance1.Position))
+                repeat wait()
+                    local ohInstance1 = Item:FindFirstChildOfClass("Part")
+                    MoveTo(CFrame.new(ohInstance1.Position))
+                    task.spawn(function()
+                        workspace.Remote.ItemHandler:InvokeServer(ohInstance1)
+                    end)
+                    wait()
+                until plr.Backpack:FindFirstChild(Item.Name) or plr.Character:FindFirstChild(Item.Name)
+            end
+            if Ignore ~= true then
+                plr.Character:SetPrimaryPartCFrame(Ignore or saved)
+            end
+        end
+
+        GetGun(v,true)
+		wait(.25)
+		game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = currentCframe
+  end
+})
+
+local Dropdown = wal:AddDropdown({
+  Name = "Itens List",
+  Description = "Select the <font color='rgb(88, 101, 242)'>itens list</font>",
+  Options = {"Itens", "Key card", "Grude Knife", "Hammer"},
+    Default = "Itens",
+  Flag = "Itens",
+  Callback = function(v)
+    plr = game:GetService("Players").LocalPlayer
+		local currentCframe = game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame
+
+        function unsit()
+            plr.Character:FindFirstChildOfClass("Humanoid").Sit = false
+        end   
+        
+        function MoveTo(Pos,t)
+            unsit()
+            pcall(function()
+                if typeof(Pos):lower() == "position" then
+                    Pos = CFrame.new(Pos)
+                end
+                for i =1,3 do
+                    plr.Character:FindFirstChild("HumanoidRootPart").CFrame = Pos
+                end
+            end)
+        end
+
+        function GetItem(Item,Ignore)
+            local saved = game:GetService("Players").LocalPlayer.Character:GetPrimaryPartCFrame()
+            if workspace.Prison_ITEMS.single:FindFirstChild(Item) and workspace.Prison_ITEMS.single:FindFirstChild(Item):FindFirstChild("ITEMPICKUP") then
+                Item =workspace.Prison_ITEMS.single:FindFirstChild(Item)
+                local ohInstance1 = Item:FindFirstChildOfClass("Part") or Item:FindFirstChildOfClass("UnionOperation")
+                MoveTo(CFrame.new(ohInstance1.Position))
+                repeat wait()
+                    local ohInstance1 = Item:FindFirstChildOfClass("Part") or Item:FindFirstChildOfClass("UnionOperation")
+                    MoveTo(CFrame.new(ohInstance1.Position))
+                    task.spawn(function()
+                        workspace.Remote.ItemHandler:InvokeServer(ohInstance1)
+                    end)
+                    wait()
+                until plr.Backpack:FindFirstChild(Item.Name) or plr.Character:FindFirstChild(Item.Name)
+            end
+            if Ignore ~= true then
+                plr.Character:SetPrimaryPartCFrame(Ignore or saved)
+            end
+        end
+
+        GetItem(v,true)
+		wait(.25)
+		game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = currentCframe
+  end
+})
+ 
+    esp:AddButton({"Esp Name", function()
+  local c = workspace.CurrentCamera
+local ps = game:GetService("Players")
+local lp = ps.LocalPlayer
+local rs = game:GetService("RunService")
+
+local function esp(p,cr)
+	local h = cr:WaitForChild("Humanoid")
+	local hrp = cr:WaitForChild("Head")
+
+	local text = Drawing.new("Text")
+	text.Visible = false
+	text.Center = true
+	text.Outline = false 
+	text.Font = 3
+	text.Size = 16.16
+	text.Color = Color3.new(170,170,170)
+
+	local conection
+	local conection2
+	local conection3
+
+	local function dc()
+		text.Visible = false
+		text:Remove()
+		if conection then
+			conection:Disconnect()
+			conection = nil 
+		end
+		if conection2 then
+			conection2:Disconnect()
+			conection2 = nil 
+		end
+		if conection3 then
+			conection3:Disconnect()
+			conection3 = nil 
+		end
+	end
+
+	conection2 = cr.AncestryChanged:Connect(function(_,parent)
+		if not parent then
+			dc()
+		end
+	end)
+
+	conection3 = h.HealthChanged:Connect(function(v)
+		if (v<=0) or (h:GetState() == Enum.HumanoidStateType.Dead) then
+			dc()
+		end
+	end)
+
+	conection = rs.RenderStepped:Connect(function()
+		local hrp_pos,hrp_onscreen = c:WorldToViewportPoint(hrp.Position)
+		if hrp_onscreen then
+			text.Position = Vector2.new(hrp_pos.X, hrp_pos.Y - 27)
+			text.Text = "【 "..p.Name.." 】"
+			text.Visible = true
+		else
+			text.Visible = false
+		end
+	end)
+end
+
+local function p_added(p)
+	if p.Character then
+		esp(p,p.Character)
+	end
+	p.CharacterAdded:Connect(function(cr)
+		esp(p,cr)
+	end)
+end
+
+for i,p in next, ps:GetPlayers() do 
+	if p ~= lp then
+		p_added(p)
+	end
+end
+
+ps.PlayerAdded:Connect(p_added)
+end})
+    
+    esp:AddButton({"Esp Box", function()
+  local plr = game.Players.LocalPlayer
+local camera = game.Workspace.CurrentCamera
+for i, v in pairs(game.Players:GetChildren()) do
+    local Top = Drawing.new("Line")
+    Top.Visible = false
+    Top.From = Vector2.new(0, 0)
+    Top.To = Vector2.new(200, 200)
+    Top.Color = Color3.fromRGB(255, 0, 0)
+    Top.Thickness = 2
+    Top.Transparency = 1
+
+    local Bottom = Drawing.new("Line")
+    Bottom.Visible = false
+    Bottom.From = Vector2.new(0, 0)
+    Bottom.To = Vector2.new(200, 200)
+    Bottom.Color = Color3.fromRGB(255, 0, 0)
+    Bottom.Thickness = 2
+    Bottom.Transparency = 1
+
+    local Left = Drawing.new("Line")
+    Left.Visible = false
+    Left.From = Vector2.new(0, 0)
+    Left.To = Vector2.new(200, 200)
+    Left.Color = Color3.fromRGB(255, 0, 0)
+    Left.Thickness = 2
+    Left.Transparency = 1
+
+    local Right = Drawing.new("Line")
+    Right.Visible = false
+    Right.From = Vector2.new(0, 0)
+    Right.To = Vector2.new(200, 200)
+    Right.Color = Color3.fromRGB(255, 0, 0)
+    Right.Thickness = 2
+    Right.Transparency = 1
+
+    function ESP()
+        local connection
+        connection = game:GetService("RunService").RenderStepped:Connect(function()
+            if v.Character ~= nil and v.Character:FindFirstChild("HumanoidRootPart") ~= nil and v.Name ~= plr.Name and v.Character.Humanoid.Health > 0 then 
+                local ScreenPos, OnScreen = camera:WorldToViewportPoint(v.Character.HumanoidRootPart.Position)
+                if OnScreen then
+                    local Scale = v.Character.Head.Size.Y/2
+                    local Size = Vector3.new(2, 3, 0) * (Scale * 2)
+                    local humpos = camera:WorldToViewportPoint(v.Character.HumanoidRootPart.Position)
+                    local TL = camera:WorldToViewportPoint((v.Character.HumanoidRootPart.CFrame * CFrame.new(Size.X, Size.Y, 0)).p)
+                    local TR = camera:WorldToViewportPoint((v.Character.HumanoidRootPart.CFrame * CFrame.new(-Size.X, Size.Y, 0)).p)
+                    local BL = camera:WorldToViewportPoint((v.Character.HumanoidRootPart.CFrame * CFrame.new(Size.X, -Size.Y, 0)).p)
+                    local BR = camera:WorldToViewportPoint((v.Character.HumanoidRootPart.CFrame * CFrame.new(-Size.X, -Size.Y, 0)).p)
+
+                    Top.From = Vector2.new(TL.X, TL.Y)
+                    Top.To = Vector2.new(TR.X, TR.Y)
+
+                    Left.From = Vector2.new(TL.X, TL.Y)
+                    Left.To = Vector2.new(BL.X, BL.Y)
+
+                    Right.From = Vector2.new(TR.X, TR.Y)
+                    Right.To = Vector2.new(BR.X, BR.Y)
+
+                    Bottom.From = Vector2.new(BL.X, BL.Y)
+                    Bottom.To = Vector2.new(BR.X, BR.Y)
+
+                    if v.TeamColor == plr.TeamColor then
+                        Top.Color = Color3.fromRGB(0, 255, 0)
+                        Left.Color = Color3.fromRGB(0, 255, 0)
+                        Bottom.Color = Color3.fromRGB(0, 255, 0)
+                        Right.Color = Color3.fromRGB(0, 255, 0)
+                    else 
+                        Top.Color = Color3.fromRGB(255, 0, 0)
+                        Left.Color = Color3.fromRGB(255, 0, 0)
+                        Bottom.Color = Color3.fromRGB(255, 0, 0)
+                        Right.Color = Color3.fromRGB(255, 0, 0)
+                    end
+
+                    Top.Visible = true
+                    Left.Visible = true
+                    Bottom.Visible = true
+                    Right.Visible = true
+                else 
+                    Top.Visible = false
+                    Left.Visible = false
+                    Bottom.Visible = false
+                    Right.Visible = false
+                end
+            else 
+                Top.Visible = false
+                Left.Visible = false
+                Bottom.Visible = false
+                Right.Visible = false
+                if game.Players:FindFirstChild(v.Name) == nil then
+                    connection:Disconnect()
+                end
+            end
+        end)
+    end
+    coroutine.wrap(ESP)()
+    end
+end})
+    
+    esp:AddButton({"Esp Whole Body", function()
+  loadstring(game:HttpGet('https://pastebin.com/raw/SDH0jmeN'))()
+end})
+
+    Other:AddButton({"Delect doors", function()
+  game.Workspace.Doors:Destroy()
+end})
+     local Section = Other:AddSection({"Themes"})
+-------------------------------------------------------
+--DropdowD
+getgenv().TTSP = "string"
+
+      local Dropdown = T:AddDropdown({
+  Name = "Select",
+  Options = {"Teleport Yard", "Teleport torre", "Teleport Outside", "Teleport escape", "Teleport weapons"},
+  Default = {"Teleport Yard"},
+  MultSelect = false,
+  Callback = function(Value)
+   getgenv().TTSP = Value
+  end
+})
+
+
+T:AddButton({"Teleport Instance", function()
+  if getgenv().TTSP == "Teleport Yard" then
+game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(785.7601318359375, 95.49028015136719, 2433.665283203125)
+-----------
+    elseif getgenv().TTSP  == "Teleport torre" then 
+game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(823.771728515625, 130.03990173339844, 2585.16015625)
+------
+    elseif getgenv().TTSP  == "Teleport Outside" then
+game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(-915.1361083984375, 94.1287612915039, 2068.513916015625)
+------
+    elseif getgenv().TTSP  == "Teleport escape"  then
+game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(277.0382080078125, 72.5167007446289, 2210.62744140625)
+-----
+    elseif getgenv().TTSP  == "Teleport weapons" then 
+    game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(836.3427124023438, 99.98998260498047, 2266.25927734375)
+    end
+end})
+
+local Section = T:AddSection({"Walk Speed"})
+
+T:AddSlider({
+  Name = "WalkSpeed",
+  Min = 0,
+  Max = 100,
+  Increase = 2,
+  Default = 20,
+  Callback = function(t)
+    game:GetService("Players").LocalPlayer.Character.Humanoid.WalkSpeed = t
+  end
+})
+-------------------------------------------------------
+Other:AddButton({"Dark Theme", function()
+  redzlib:SetTheme("Dark")
+end})
+
+Other:AddButton({"Darker Theme", function()
+  redzlib:SetTheme("Darker")
+end})
+
+Other:AddButton({"Dark Purple", function()
+  redzlib:SetTheme("Purple")
+end})
